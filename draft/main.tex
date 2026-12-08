@@ -95,7 +95,7 @@ More specifically, we systematise profiling tools along their granularity, i.e. 
 
 This systematisation exposes common patterns, implicit assumptions, and trade-offs that are often obscured when tools are considered individually. In contrast to existing surveys, which group tools into energy calculators, energy measurement software and power profiling software \cite{jayExperimentalComparisonSoftwarebased2023}, according to how they calculate energy and carbon emissions \cite{pathaniaCalculatingSoftwaresEnergy2025}, or according to the data they collect and produce \cite{aneggiMeasuringSoftwareEnergy2026}, our taxonomy is organised around how tools attribute hardware energy to software entities.
 
-The contributions of this SoK are fourfold. First, we identify the challenges of attributing hardware energy to software entities, and the methods through which existing tools address them. Secondly, we propose a taxonomy that organises these methods into a design space and the operational constraints they induce, and apply it to fourteen tools in a comparative table, made available on a companion website \todo{Publish the website and cite it}. Third, from this comparison, we relate design choices to the use cases they serve, derive recommended practices and the tools that come closest to them, and identify research gaps. Fourth, we propose a set of validation questions that developers, users and evaluators of profiling tools can answer with the comparative table, so that the evidence behind reported results can be interpreted. By consolidating and structuring existing knowledge, this paper aims to serve as a foundation for both empirical research and tool development in software energy profiling.
+The contributions of this SoK are fourfold. First, we identify the challenges of attributing hardware energy to software entities, and the methods through which existing tools address them. Secondly, we propose a taxonomy that organises these methods into a design space and the operational constraints they induce, and apply it to fourteen tools in a comparative table, made available on a companion website\footnote{\url{https://sok-software-energy-profiling.pages.dev/}}. Third, from this comparison, we relate design choices to the use cases they serve, derive recommended practices and the tools that come closest to them, and identify research gaps. Fourth, we propose a set of validation questions that developers, users and evaluators of profiling tools can answer with the comparative table, so that the evidence behind reported results can be interpreted. By consolidating and structuring existing knowledge, this paper aims to serve as a foundation for both empirical research and tool development in software energy profiling.
 
 \section{Related Work}\label{sec:related-work}
 
@@ -542,7 +542,7 @@ Profiling tools can therefore be understood as different compromises within this
 \section{Comparative analysis}
 
 
-Because of its size, the comparative table resulting from the application of our taxonomy is reproduced in Appendix~\ref{app:comparative-table} (Figures~\ref{fig:design-space} and~\ref{fig:operational-constraints}) and hosted, in a more readable form, on a companion website\todo{Publish website and cite it}, where it can be filtered by dimension and gives the details behind each classification.
+Because of its size, the comparative table resulting from the application of our taxonomy is reproduced in Appendix~\ref{app:comparative-table} (Figures~\ref{fig:design-space} and~\ref{fig:operational-constraints}) and hosted, in a more readable form, on a companion website\footnote{\url{https://sok-software-energy-profiling.pages.dev/}}, where it can be filtered by dimension and gives the details behind each classification.
 
 
 \subsection{Use cases}\label{sec:use-cases}
@@ -615,7 +615,7 @@ Our analysis shows that the analysed tools serve three use cases: virtualised wo
 
 We also identified several gaps. Only Kepler allocates GPU energy to software entities, few tools rely on a memory-specific activity proxy for DRAM, few tools consider hardware components beyond the CPU, DRAM and GPU, none of the available tools attributes asynchronous device energy to code sections, and thread-level attribution remains largely unexplored. The accuracy of guest-side models inside virtual machines has, to our knowledge, not been evaluated against a reference measurement, although the mechanisms required for infrastructure operators to expose host-side attribution to their tenants already exist. Finally, the allocation among software entities, rather than the total consumption, has been validated for very few tools.
 
-This last gap concerns not only tool developers, but also every study that relies on these tools. Validation results are often reported as a single accuracy figure, whose meaning depends on what was actually evaluated. The main outcome of this study is therefore the comparative table summarised in Figures~\ref{fig:design-space} and~\ref{fig:operational-constraints} and available on the companion website\todo{Publish website and cite it}. We suggest that anyone developing, using or assessing a profiling tool fill it in, communicate it and consult it, as it gathers the information needed to answer the following validation questions: the accuracy validation dimension informs the first two questions, the overhead dimension the third, and the measurement sources, allocation model and idle policy the last.
+This last gap concerns not only tool developers, but also every study that relies on these tools. Validation results are often reported as a single accuracy figure, whose meaning depends on what was actually evaluated. The main outcome of this study is therefore the comparative table summarised in Figures~\ref{fig:design-space} and~\ref{fig:operational-constraints} and available on the companion website\footnote{\url{https://sok-software-energy-profiling.pages.dev/}}. We suggest that anyone developing, using or assessing a profiling tool fill it in, communicate it and consult it, as it gathers the information needed to answer the following validation questions: the accuracy validation dimension informs the first two questions, the overhead dimension the third, and the measurement sources, allocation model and idle policy the last.
 
 \begin{enumerate}
     \item \emph{Is the total energy measured accurately?} The hardware-level energy should be compared with an appropriate reference, such as a wall-plug power meter, while accounting for the hardware domains that the measurement source covers.
@@ -830,7 +830,7 @@ Active Energy Manager, Computer Power Log, Energy-aware profiler, powometer & \c
 
 \section{Comparative table}\label{app:comparative-table}
 
-The comparative table is also available at \todo{Publish website and cite it}.
+The comparative table is also available at\footnote{\url{https://sok-software-energy-profiling.pages.dev/}}.
 
 \begin{figure}[htbp]
     \centering
