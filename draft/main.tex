@@ -265,7 +265,8 @@ Access to these sources may be restricted for security reasons. Lipp et al. \cit
 
 Profilers observe system activity and update their attribution periodically. Increasing the observation frequency improves temporal precision only up to the update rate of the measurement sources: RAPL registers are updated approximately every millisecond, so that code executing faster than this interval cannot be reliably measured without synchronisation \cite{khanEnergyProfilingUsing2015,khanRAPLActionExperiences2018}. Higher frequencies also increase runtime overhead, and excessive sampling may even increase energy consumption by preventing processors from entering low-power states \cite{raffinDissectingSoftwarebasedMeasurement2025}. Temporal resolution therefore defines a trade-off between accuracy and overhead (Section~\ref{sec:temporal-resolution}).
 \iness{problem in citation raffinDissectingSoftwarebasedMeasurement2025}
-\subsection{Profiling Overhead}
+
+\subsection{Profiling Overhead} \label{sec:overhead-challenge}
 
 Profiling introduces runtime overhead, arising from \emph{(i) instrumentation of code or binaries}, \emph{(ii) periodic sampling and interrupt handling} and \emph{(iii) live logging of estimated energy shares}.  This overhead affects both the execution time of the monitored workload and the energy consumed by the system. Driven by the amount of data that needs to be collected and processed online, it can bias the measurements themselves. Minimising and quantifying it is necessary to ensure the validity of observations, yet it is not always explicitly addressed (Section~\ref{sec:overhead}).
 
@@ -491,7 +492,8 @@ Some tools allow temporal resolution to be configured, but the achievable range 
 
 \subsubsection{\textbf{Overhead}} \label{sec:overhead}
 \iness{repetition, also mentioned in challenges}
-Profiling inevitably perturbs the monitored system. Overhead originates from the profiling tool own activity including instrumentation logic, metric collection and processing, storage operations, etc\dots. It can be determinant when monitored workloads are lightweight. Reported overheads take two forms: an execution-time overhead, generally expressed as a percentage, and a power or energy overhead, expressed in watts, such as the 0.33\,W consumed by the SmartWatts sensor \cite{fieniSmartWattsSelfCalibratingSoftwareDefined2020}.
+\jay{The sources of profiling overhead are listed in Section~\ref{sec:overhead-challenge}. Overhead can be determinant when monitored workloads are lightweight, and is reported in two forms:
+an execution-time overhead, and a power or energy overhead, expressed in watts, such as the 0.33\,W consumed by the SmartWatts sensor \cite{fieniSmartWattsSelfCalibratingSoftwareDefined2020}.}
 
 Different levers exist to reduce the overhead depending on the measurement mechanism. Common approaches include reducing the acquisition frequency, performing attribution or analysis offline rather than online, or selecting lower-overhead operating-system interfaces to access measurement sources. For example, \cite{raffinDissectingSoftwarebasedMeasurement2025} showed that different Linux interfaces used to access RAPL counters exhibit significantly different latency and energy overhead characteristics, especially at high acquisition frequencies or on idle systems. At a 1\,kHz polling frequency, Diamond and Stoico \cite{diamondWhatCostEnergy2026} measured execution-time overheads ranging from 0.25\% to 46.75\% across existing RAPL-based tools, mainly caused by redundant system calls and by computations performed within the sampling loop, whereas simpler implementations kept execution times close to a no-tool baseline. Activity reconstruction is comparatively cheap: reading hardware performance counters in counting mode incurs a negligible overhead, as long as no more events are monitored than hardware counters are available \cite{nowakOverheadProfilingUsing2014}.
 
