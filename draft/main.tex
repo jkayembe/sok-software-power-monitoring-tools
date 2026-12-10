@@ -184,6 +184,7 @@ Trepn Profiler & \cmark & \cmark & \cmark & \xmark & \cmark & \xmark & Excluded\
 \bottomrule
 \end{tabular}
 \end{table}
+\todo{Let's add references to the table}
 
 \textbf{Outcome and scope of the selection}
 
@@ -613,13 +614,7 @@ Our analysis shows that the analysed tools serve three use cases: virtualised wo
 
 We also identified several gaps. Only Kepler allocates GPU energy to software entities, few tools rely on a memory-specific activity proxy for DRAM, few tools consider hardware components beyond the CPU, DRAM and GPU, none of the available tools attributes asynchronous device energy to code sections, and thread-level attribution remains largely unexplored. The accuracy of guest-side models inside virtual machines has, to our knowledge, not been evaluated against a reference measurement, although the mechanisms required for infrastructure operators to expose host-side attribution to their tenants already exist. Finally, the allocation among software entities, rather than the total consumption, has been validated for very few tools.
 
-<<<<<<< HEAD
 This last gap concerns not only tool developers, but also every study that relies on these tools. Validation results are often reported as a single accuracy figure, whose meaning depends on what was actually evaluated. The main outcome of this study is therefore the comparative table summarised in Figures~\ref{fig:design-space} and~\ref{fig:operational-constraints} and available on the companion website\footnote{\url{https://sok-software-energy-profiling.pages.dev/}}. We suggest that anyone developing, using or assessing a profiling tool fill it in, communicate it and consult it, as it gathers the information needed to answer the following validation questions: the accuracy validation dimension informs the first two questions, the overhead dimension the third, and the measurement sources, allocation model and idle policy the last.
-=======
-This last gap concerns not only tool developers, but also every study that relies on these tools. Validation results are often reported as a single accuracy figure, whose meaning depends on what was actually evaluated. The main outcome
-\todo{Nah, we can't say \enquote{the main outcome is in appendix} :-)}
-of this study is therefore the comparative table summarised in Figures~\ref{fig:design-space} and~\ref{fig:operational-constraints} and available on the companion website\todo{Publish website and cite it}. We suggest that anyone developing, using or assessing a profiling tool fill it in, communicate it and consult it, as it gathers the information needed to answer the following validation questions: the accuracy validation dimension informs the first two questions, the overhead dimension the third, and the measurement sources, allocation model and idle policy the last.
->>>>>>> 67882a83957418319af465288819f950b3041bac
 
 \begin{enumerate}
     \item \emph{Is the total energy measured accurately?} The hardware-level energy should be compared with an appropriate reference, such as a wall-plug power meter, while accounting for the hardware domains that the measurement source covers.
